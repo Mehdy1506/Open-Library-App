@@ -1,0 +1,18 @@
+@if (book) {
+  <div class="book-details-container">
+    <div class="book-image">
+      <img [src]="'https://covers.openlibrary.org/b/id/' + (book.covers?.[0] || book.cover_id || 'placeholder') + '-L.jpg'" alt="Couverture du livre">
+    </div>
+    <div class="book-info">
+      <button class="home-btn" (click)="goToHome()">🏠 Retour à l'accueil</button>
+      <h2>{{ book.title }}</h2>
+      <h4>{{ book.subtitle }}</h4>
+      <p><strong>Année :</strong> {{ book.first_publish_year }}</p>
+      <p>{{ book.description?.value || book.description }}</p>
+    </div>
+  </div>
+}
+
+
+
+

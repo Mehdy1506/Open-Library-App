@@ -1,0 +1,20 @@
+<app-search-bar
+  (searchTitle)="onSearchTitle($event)"
+  (searchYear)="onSearchYear($event)">
+</app-search-bar>
+
+@if (noBooksFound) {
+  <div class="error-message">
+    <h3>❌ Aucun livre trouvé</h3>
+    <p>Aucun livre ne correspond à vos critères de recherche.</p>
+    <button class="home-btn" (click)="goToHome()">🏠 Retour à l'accueil</button>
+  </div>
+} @else {
+  <div class="books">
+    <div class="book-card" *ngFor="let book of booksList" (click)="goToDetails(book)">
+      <img [src]="'https://covers.openlibrary.org/b/id/' + book.cover_id + '-M.jpg'" alt="Couverture">
+      <p>{{ book.title }}</p>
+    </div>
+  </div>
+}
+

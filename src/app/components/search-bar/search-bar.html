@@ -1,0 +1,22 @@
+<div class="search-wrapper">
+  <div class="search-container">
+    <div class="search-group">
+      <label for="title-search">Rechercher par titre :</label>
+      <div class="input-group">
+        <input id="title-search" type="text" placeholder="Tapez le titre du livre..." [(ngModel)]="title" (input)="onTitleChange()">
+        <button type="button" (click)="onSearchTitle()" class="search-btn">Rechercher</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="search-container">
+    <div class="search-group">
+      <label for="year-search">Rechercher par année :</label>
+      <div class="input-group">
+        <input id="year-search" type="text" placeholder="Tapez l'année..." [(ngModel)]="year" (input)="onYearChange()">
+        <button type="button" (click)="onSearchYear()" class="search-btn">Rechercher</button>
+      </div>
+    </div>
+  </div>
+</div>
+
